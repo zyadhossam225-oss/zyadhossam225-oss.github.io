@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lionel Messi - The Football Legend</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary-gold: #FFD700;
+        --secondary-orange: #FF8C00;
+        --accent-red: #FF4500;
+        --dark-blue: #0f2027;
+        --mid-blue: #203a43;
+        --light-blue: #2c5364;
+        --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue), var(--light-blue));
+        color: white;
+        overflow-x: hidden;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    /* Decorative Background Elements */
+    .bg-pattern {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 20%),
+            radial-gradient(circle at 80% 70%, rgba(255, 140, 0, 0.1) 0%, transparent 20%);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* Navigation Indicator */
+    #scroll-indicator {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: rgba(255, 215, 0, 0.2);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--primary-gold);
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: var(--transition);
+        z-index: 1000;
+        cursor: pointer;
+    }
+
+    #scroll-indicator.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    #scroll-indicator i {
+        color: var(--primary-gold);
+        font-size: 24px;
+        margin: 2px 0;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+
+    /* Enhanced MAIN MENU */
+    #menu {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    #menu::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, var(--primary-gold) 0%, transparent 70%);
+        top: -150px;
+        left: -150px;
+        opacity: 0.1;
+        animation: float 20s infinite linear;
+    }
+
+    #menu::after {
+        content: '';
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, var(--accent-red) 0%, transparent 70%);
+        bottom: -100px;
+        right: -100px;
+        opacity: 0.1;
+        animation: float 15s infinite linear reverse;
+    }
+
+    @keyframes float {
+        0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+        100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+    }
+
+    #menu.hide {
+        transform: scale(1.3);
+        opacity: 0;
+        filter: blur(10px);
+        pointer-events: none;
+    }
+
+    #menu h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, var(--primary-gold), var(--secondary-orange), var(--accent-red));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        position: relative;
+        padding-bottom: 20px;
+    }
+
+    #menu h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+    }
+
+    #menu .subtitle {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        margin-bottom: 40px;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 600px;
+        line-height: 1.6;
+    }
+
+    #menu .cta-button {
+        padding: 18px 45px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--primary-gold), var(--secondary-orange));
+        color: #000;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    }
+
+    #menu .cta-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--secondary-orange), var(--accent-red));
+        opacity: 0;
+        transition: var(--transition);
+        z-index: -1;
+    }
+
+    #menu .cta-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(255, 140, 0, 0.4);
+    }
+
+    #menu .cta-button:hover::before {
+        opacity: 1;
+    }
+
+    #menu .cta-button:active {
+        transform: translateY(-2px);
+    }
+
+    /* NEW: TUTORIAL PAGE - FIXED POSITIONING */
+    #tutorial {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.9);
+        transition: var(--transition);
+        overflow-y: auto;
+    }
+
+    #tutorial.show {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+
+    #tutorial h2 {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        margin-bottom: 30px;
+        background: linear-gradient(90deg, var(--primary-gold), var(--secondary-orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+    }
+
+    .tutorial-container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 800px;
+        width: 90%;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        margin: 20px 0;
+    }
+
+    .tutorial-step {
+        display: flex;
+        align-items: center;
+        margin-bottom: 25px;
+        padding: 15px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+    }
+
+    .tutorial-step:hover {
+        background: rgba(255, 215, 0, 0.1);
+        transform: translateX(10px);
+    }
+
+    .step-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary-gold), var(--secondary-orange));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20px;
+        font-size: 1.5rem;
+        color: #000;
+        flex-shrink: 0;
+    }
+
+    .step-content h3 {
+        color: var(--primary-gold);
+        margin-bottom: 5px;
+        font-size: 1.2rem;
+    }
+
+    .step-content p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .tutorial-cta {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .tutorial-cta button {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--primary-gold), var(--secondary-orange));
+        color: #000;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    }
+
+    .tutorial-cta button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(255, 140, 0, 0.4);
+    }
+
+    .tutorial-cta .skip-tutorial {
+        display: block;
+        margin-top: 15px;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition);
+    }
+
+    .tutorial-cta .skip-tutorial:hover {
+        color: var(--primary-gold);
+    }
+
+    /* Enhanced FLASH EFFECT */
+    #flash {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, var(--primary-gold), white, var(--accent-red));
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease-out;
+        z-index: 999;
+    }
+
+    #flash.show {
+        opacity: 1;
+    }
+
+    /* Enhanced CONTENT PAGE */
+    #content {
+        display: block;
+        opacity: 0;
+        transform: translateY(80px) scale(0.95);
+        transition: var(--transition);
+        padding: clamp(20px, 5vw, 60px);
+        background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+        color: #333;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    #content.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    #content h1 {
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        margin-bottom: clamp(30px, 5vw, 60px);
+        color: var(--light-blue);
+        position: relative;
+        padding-bottom: 20px;
+    }
+
+    #content h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-gold), var(--accent-red));
+        border-radius: 2px;
+    }
+
+    /* Enhanced Content Parts */
+    .content-part {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: var(--transition);
+        margin-bottom: clamp(40px, 6vw, 80px);
+        padding: clamp(25px, 4vw, 40px);
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border-left: 5px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .content-part::before {
+        content: attr(data-index);
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-gold);
+        opacity: 0.3;
+        z-index: 0;
+    }
+
+    .content-part:hover {
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        transform: translateY(-5px);
+    }
+
+    .content-part.revealed {
+        opacity: 1;
+        transform: translateY(0);
+        border-left: 5px solid var(--primary-gold);
+    }
+
+    .content-part p {
+        font-size: clamp(1rem, 1.8vw, 1.1rem);
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 1;
+        text-align: justify;
+    }
+
+    .content-part img {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        transition: opacity 0.8s ease 0.3s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+        display: block;
+        margin: 30px auto;
+        width: min(100%, 400px);
+        height: 250px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .content-part.revealed img {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .content-part img:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    /* NEW: Statistics Section */
+    .stats-counter {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin: 50px 0;
+    }
+
+    .stat-box {
+        background: linear-gradient(135deg, var(--light-blue), var(--mid-blue));
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: var(--transition);
+        border: 2px solid transparent;
+    }
+
+    .stat-box:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        border-color: var(--primary-gold);
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        color: var(--primary-gold);
+        margin-bottom: 15px;
+    }
+
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: var(--primary-gold);
+        margin: 15px 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-label {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+    }
+
+    /* NEW: Timeline Gallery */
+    .timeline-gallery {
+        position: relative;
+        margin: 60px 0;
+        overflow: hidden;
+    }
+
+    .gallery-container {
+        display: flex;
+        gap: 25px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 25px 10px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .gallery-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery-item {
+        flex: 0 0 auto;
+        width: 320px;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        transition: var(--transition);
+        background: white;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+        padding: 20px 15px 15px;
+        font-size: 1rem;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .gallery-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 10;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gallery-nav:hover {
+        background: var(--primary-gold);
+        color: #000;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .gallery-prev {
+        left: 10px;
+    }
+
+    .gallery-next {
+        right: 10px;
+    }
+
+    /* Progress Bar */
+    #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-gold), var(--accent-red));
+        z-index: 1001;
+        transition: width 0.3s ease;
+        box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+    }
+
+    /* Enhanced Footer */
+    .footer {
+        text-align: center;
+        padding: 40px 30px;
+        margin-top: 60px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        color: #444;
+        font-size: 1rem;
+        background: linear-gradient(to right, #f8f9fa, #e9ecef, #f8f9fa);
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .footer .student-info {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--light-blue);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .footer .teacher-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        color: #555;
+    }
+
+    .footer .school-info {
+        font-size: 1rem;
+        color: #666;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .footer .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+    }
+
+    .footer .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+        color: #555;
+        padding: 8px 15px;
+        background: white;
+        border-radius: 25px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        transition: var(--transition);
+    }
+
+    .footer .contact-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer .contact-item i {
+        color: var(--primary-gold);
+    }
+
+    .footer .navigation-info {
+        font-size: 0.9rem;
+        color: #777;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px dashed rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .footer .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .footer .icon {
+        color: var(--primary-gold);
+    }
+
+    .footer .heart {
+        color: #ff4757;
+        animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* NEW: Responsive Gallery */
+    @media (max-width: 768px) {
+        .stats-counter {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-box {
+            padding: 20px 15px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+        }
+        
+        .gallery-item {
+            width: 280px;
+        }
+        
+        .gallery-nav {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+        
+        .tutorial-container {
+            padding: 25px;
+            width: 95%;
+        }
+        
+        .tutorial-step {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-icon {
+            margin-right: 0;
+            margin-bottom: 15px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .stats-counter {
+            grid-template-columns: 1fr;
+        }
+        
+        .gallery-item {
+            width: 250px;
+        }
+        
+        #menu .cta-button {
+            padding: 15px 35px;
+            font-size: 1rem;
+        }
+        
+        .content-part {
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+        
+        #scroll-indicator {
+            width: 50px;
+            height: 50px;
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        .footer .contact-info {
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer .contact-item {
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+        }
+        
+        .footer .navigation-info {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        #tutorial h2 {
+            font-size: 2rem;
+        }
+        
+        .tutorial-container {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<div class="bg-pattern"></div>
+
+<div id="progress-bar"></div>
+
+<div id="scroll-indicator">
+    <i class="fas fa-chevron-down"></i>
+    <small>Scroll</small>
+</div>
+
+<div id="flash"></div>
+
+<!-- MAIN MENU -->
+<div id="menu">
+    <h1>⚽ Lionel Messi - The Football Legend ⚽</h1>
+    <p class="subtitle">Explore the journey of arguably the greatest footballer of all time. Press enter to begin the story.</p>
+    <button class="cta-button" onclick="showTutorial()">
+        <i class="fas fa-play" style="margin-right: 10px;"></i>ENTER THE LEGACY
+    </button>
+</div>
+
+<!-- NEW: TUTORIAL PAGE -->
+<div id="tutorial">
+    <div class="tutorial-container">
+        <h2>📖 Before You Go...</h2>
+        
+        <div class="tutorial-step">
+            <div class="step-icon">
+                <i class="fas fa-mouse-pointer"></i>
+            </div>
+            <div class="step-content">
+                <h3>Click to Navigate</h3>
+                <p>Click anywhere on the page to reveal the next paragraph. It's the primary way to progress through the story.</p>
+            </div>
+        </div>
+        
+        <div class="tutorial-step">
+            <div class="step-icon">
+                <i class="fas fa-keyboard"></i>
+            </div>
+            <div class="step-content">
+                <h3>Keyboard Shortcuts</h3>
+                <p>Use <strong>Arrow Keys</strong> (↑/↓ or Page Up/Page Down) to navigate between paragraphs. Press <strong>Home</strong> to return to the beginning or <strong>End</strong> to reveal all content instantly.</p>
+            </div>
+        </div>
+        
+        <div class="tutorial-step">
+            <div class="step-icon">
+                <i class="fas fa-scroll"></i>
+            </div>
+            <div class="step-content">
+                <h3>Interactive Experience</h3>
+                <p>Each paragraph reveals smoothly with animation. Hover over images and statistics boxes for interactive effects.</p>
+            </div>
+        </div>
+        
+        <div class="tutorial-step">
+            <div class="step-icon">
+                <i class="fas fa-images"></i>
+            </div>
+            <div class="step-content">
+                <h3>Gallery Navigation</h3>
+                <p>Use the arrow buttons in the photo gallery or drag/swipe through images to explore Messi's journey visually.</p>
+            </div>
+        </div>
+        
+        <div class="tutorial-step">
+            <div class="step-icon">
+                <i class="fas fa-flag-checkered"></i>
+            </div>
+            <div class="step-content">
+                <h3>Progress Tracking</h3>
+                <p>Watch the golden progress bar at the top of the page to see how far you've come in the story.</p>
+            </div>
+        </div>
+        
+        <div class="tutorial-cta">
+            <button onclick="showContent()">
+                <i class="fas fa-rocket" style="margin-right: 10px;"></i>Start The Journey
+            </button>
+            <a href="javascript:void(0)" onclick="skipTutorial()" class="skip-tutorial">
+                Skip tutorial and go straight to content
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="content">
+    <h1>Lionel Messi – A Football Legend</h1>
+    
+    <!-- Part 01: Debut -->
+    <div class="content-part" data-index="01">
+        <p>
+            On November 16, 2003, twenty two years ago, the match between Porto and Barcelona witnessed 
+            the first appearance of the Argentine star Lionel Messi, the eternal legend of Barcelona. 
+            Since then, Messi began writing a new chapter in the history of football, rising to the 
+            top of Barcelona's legacy to become one of the world's legends.
+        </p>
+        <img src="https://media.gettyimages.com/id/52744048/photo/fc-barcelonas-argentinian-messi-an.jpg?s=1024x1024&w=gi&k=20&c=5s8xEtWWesnTX7qZuQPMVdwjW2isTFaukfHa2o8vkHo=" 
+             alt="Young Lionel Messi early Barcelona career" 
+             onerror="this.src='https://via.placeholder.com/400x250/2c5364/ffffff?text=Messi+Early+Career'">
+    </div>
+
+    <!-- Part 02: Early Life -->
+    <div class="content-part" data-index="02">
+        <p>
+            Despite growing up in difficult financial circumstances, Messi's extraordinary talent 
+            gradually set him apart from competitors. His family's hardships instilled in him patience 
+            and determination, which played a main role in his development as a player. Even though 
+            he faced health problems and limited opportunities, he continued to work hard and remained 
+            focused on his goals. Thanks to his perseverance and dedication, Messi turned these early 
+            challenges into the foundation of his success, embarking on an incredible journey that would 
+            immortalize his name in the history of football.
+        </p>
+        <img src="https://media.gettyimages.com/id/1143289394/photo/lionel-messi-el-gr%C3%A1fico-archive.jpg?s=1024x1024&w=gi&k=20&c=93vgaRq_xbdSaBUy3KnnNlo3UZLgLPH6pxApA1Pi3tI=" 
+             alt="Young Lionel Messi as a teenager" 
+             onerror="this.src='https://via.placeholder.com/400x250/2c5364/ffffff?text=Young+Messi'">
+    </div>
+
+    <!-- Part 03: Individual Statistics -->
+    <div class="content-part" data-index="03">
+        <p>
+            Although I don't believe statistics are the best way to determine the greatest, and I see 
+            that the most important aspect of football is the magical and beautiful performance, 
+            statistics are still a crucial element of the game that cannot be overlooked.
+            On the individual level, he holds the all-time record for the most assists in history, 
+            with 407 key passes. He also holds the record for the most goal contributions (goals + assists), 
+            with a total of 1303 contributions.
+            Regarding individual awards, he has won the most 
+            Man of the Match awards, the most Ballon d'Or awards with eight golden balls, the most 
+            Golden Boot awards, and the most The Best FIFA Men's Player awards.
+        </p>
+        <img src="https://media.gettyimages.com/id/1191655197/photo/ballon-dor-ceremony-at-theatre-du-chatelet-inside-ceremony-in-paris.jpg?s=1024x1024&w=gi&k=20&c=--hJiBDV_Sdk7FHIQj6jjXVx8rF53jy-wT8LtmGXG44=" 
+             alt="Messi with Ballon d'Or awards" 
+             onerror="this.src='https://via.placeholder.com/400x250/2c5364/ffffff?text=Ballon+d%27Or'">
+    </div>
+
+    <!-- Part 04: Team Achievements -->
+    <div class="content-part" data-index="04">
+        <p>
+            And now, let's take a look at Messi's achievements on the collective side. He is the most 
+            awarded player in history, both past and present.
+        </p>
+        <p>
+            With his national team, Argentina, he won the coveted 2022 FIFA World Cup, the Copa América 
+            twice, and the Finalisima against Italy. We also must not forget his Olympic gold medal with 
+            Argentina.
+        </p>
+        <p>
+            As for his club titles, there are too many to list in full. Among his most notable achievements are:
+        </p>
+        <ul style="margin: 15px 0; padding-left: 20px; color: #444;">
+            <li>Ten La Liga titles</li>
+            <li>Seven Copa del Rey titles</li>
+            <li>Four UEFA Champions League titles</li>
+            <li>Three FIFA Club World Cup titles</li>
+            <li>One Ligue 1 title</li>
+        </ul>
+        <img src="https://media.gettyimages.com/id/1450300260/photo/final-fifa-world-cup-qatar-2022.jpg?s=1024x1024&w=gi&k=20&c=HKfoHignU_vDLkrbXeQfaajcHRr3q5PJbqDFIuHZr-k=" 
+             alt="Messi with World Cup trophy" 
+             onerror="this.src='https://via.placeholder.com/400x250/2c5364/ffffff?text=World+Cup+2022'">
+    </div>
+
+    <!-- Part 05: Legacy -->
+    <div class="content-part" data-index="05">
+        <p>
+            Personally, I consider Messi the greatest legend in the history of football, if not the 
+            greatest legend in the history of sports. This is because he surpassed everyone who came 
+            before him and everyone who competed against him. He maintained his supernatural performance 
+            at the pinnacle for over 15 years, excelling under different coaches, systems, and tactics. 
+            This includes Ronaldo, who has become so obsessed with Messi that he mentions him in every 
+            interview he gives.
+        </p>
+        <img src="https://media.gettyimages.com/id/955410340/photo/barcelona-v-real-madrid-la-liga.jpg?s=1024x1024&w=gi&k=20&c=As0OvjTqVvuBhJUZKiyyzp6CaHJI9kEUk5UlsrnB1nY=" 
+             alt="Iconic Messi celebration" 
+             onerror="this.src='https://via.placeholder.com/400x250/2c5364/ffffff?text=Messi+Legacy'">
+    </div>
+
+    <!-- NEW: Statistics Section -->
+    <div class="content-part" data-index="06">
+        <h2 style="text-align: center; color: var(--light-blue); margin-bottom: 40px;">📊 Messi By The Numbers</h2>
+        <div class="stats-counter">
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                <div class="stat-number" data-count="44">0</div>
+                <div class="stat-label">Major Trophies</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fas fa-futbol"></i></div>
+                <div class="stat-number" data-count="896">0</div>
+                <div class="stat-label">Career Goals</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fas fa-assistive-listening-systems"></i></div>
+                <div class="stat-number" data-count="407">0</div>
+                <div class="stat-label">Career Assists</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fas fa-award"></i></div>
+                <div class="stat-number" data-count="8">0</div>
+                <div class="stat-label">Ballon d'Or Awards</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Timeline Gallery Section -->
+    <div class="content-part" data-index="07">
+        <h2 style="text-align: center; color: var(--light-blue); margin-bottom: 40px;">📸 The Legacy in Pictures</h2>
+        <div class="timeline-gallery">
+            <button class="gallery-nav gallery-prev" onclick="scrollGallery(-1)">❮</button>
+            <div class="gallery-container" id="galleryContainer">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+            <button class="gallery-nav gallery-next" onclick="scrollGallery(1)">❯</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="student-info">
+            <span>Made by Zyad Hossam (1-1)</span>
+            <i class="fas fa-graduation-cap icon"></i>
+        </div>
+        
+        <div class="teacher-info">
+            <i class="fas fa-chalkboard-teacher icon"></i>
+            <span>Teacher: Mr. Mostafa Halawa</span>
+            <i class="fas fa-award icon"></i>
+        </div>
+        
+        <div class="school-info">
+            <i class="fas fa-school icon"></i>
+            <span>Al-Aqsa High School</span>
+            <i class="fas fa-heart heart"></i>
+        </div>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>Zyadhossam225@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>0535608413</span>
+            </div>
+        </div>
+        
+        <div class="navigation-info">
+            <div class="nav-item">
+                <i class="fas fa-arrow-down icon"></i>
+                <span>Arrow Keys to navigate</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-home icon"></i>
+                <span>Home to reset</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-flag-checkered icon"></i>
+                <span>End to reveal all</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentPartIndex = 0;
+let isContentShown = false;
+const totalParts = document.querySelectorAll('.content-part').length;
+
+// Initialize all features
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize enhanced image fallbacks
+    document.querySelectorAll('.content-part img').forEach(img => {
+        img.onerror = function() {
+            const partIndex = this.closest('.content-part').dataset.index;
+            const fallbackTexts = {
+                '01': 'Early Career',
+                '02': 'Young Messi',
+                '03': 'Ballon d\'Or',
+                '04': 'World Cup',
+                '05': 'Messi Legacy',
+                '06': 'Statistics',
+                '07': 'Gallery'
+            };
+            this.src = `https://via.placeholder.com/400x250/2c5364/ffffff?text=Messi+${fallbackTexts[partIndex] || partIndex}`;
+        };
+    });
+    
+    // Initialize all pro features
+    initProFeatures();
+});
+
+// Initialize all professional features
+function initProFeatures() {
+    initGallery();
+    
+    // Initialize counters when stats section is revealed
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && entry.target.dataset.index === '06') {
+                setTimeout(initCounters, 500);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    document.querySelectorAll('.content-part').forEach(part => {
+        observer.observe(part);
+    });
+}
+
+// Show Tutorial Page
+function showTutorial() {
+    const menu = document.getElementById("menu");
+    const tutorial = document.getElementById("tutorial");
+    
+    menu.classList.add("hide");
+    
+    setTimeout(() => {
+        menu.style.display = "none";
+        tutorial.style.display = "flex"; // Force display flex
+        setTimeout(() => {
+            tutorial.classList.add("show");
+        }, 50);
+    }, 600);
+}
+
+// Skip Tutorial and go directly to content
+function skipTutorial() {
+    const tutorial = document.getElementById("tutorial");
+    tutorial.classList.remove("show");
+    
+    setTimeout(() => {
+        tutorial.style.display = "none";
+        showContent();
+    }, 300);
+}
+
+// Show Content Page
+function showContent() {
+    const tutorial = document.getElementById("tutorial");
+    const content = document.getElementById("content");
+    const flash = document.getElementById("flash");
+    const indicator = document.getElementById("scroll-indicator");
+
+    tutorial.classList.remove("show");
+
+    setTimeout(() => {
+        tutorial.style.display = "none";
+        flash.classList.add("show");
+    }, 300);
+
+    setTimeout(() => {
+        flash.classList.remove("show");
+        content.classList.add("show");
+        isContentShown = true;
+        
+        // Show indicator
+        setTimeout(() => {
+            indicator.classList.add('show');
+        }, 500);
+        
+        // Show the first content part
+        revealNextPart();
+        
+        // Add scroll listener for progress bar
+        window.addEventListener('scroll', updateProgressBar);
+    }, 900);
+}
+
+// Animated Counters
+function initCounters() {
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200; // Lower is faster
+    
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = +counter.getAttribute('data-count');
+            const count = +counter.innerText.replace(/,/g, '');
+            const increment = target / speed;
+            
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment).toLocaleString();
+                setTimeout(updateCount, 20);
+            } else {
+                counter.innerText = target.toLocaleString();
+            }
+        };
+        
+        updateCount();
+    });
+}
+
+// Gallery Functionality
+function initGallery() {
+    const galleryContainer = document.getElementById('galleryContainer');
+    
+    // Gallery data with working image URLs
+    const galleryData = [
+        {
+            url: "https://media.gettyimages.com/id/151767422/photo/a-kid-like-everyone.jpg?s=1024x1024&w=gi&k=20&c=GgVczy68eqHrE_ABaY7ThYbwnv6sn5IlvxfdPA-5rfE=",
+            caption: "Young Messi at Argentina"
+        },
+        {
+            url: "https://media.gettyimages.com/id/1754429776/photo/topshot-fbl-award-ballon-dor-2023.jpg?s=1024x1024&w=gi&k=20&c=irZepRxyGgKqHlzSng6TqmGtApBbJTY08IH0bMl7OiQ=",
+            caption: "8× Ballon d'Or Winner"
+        },
+        {
+            url: "https://media.gettyimages.com/id/1451869829/photo/final-fifa-world-cup-qatar-2022.jpg?s=2048x2048&w=gi&k=20&c=rt1xN9rGWnrUJI5r2L7pWbjfxTo8_vocQLTiYHFBj6o=",
+            caption: "World Cup Champion 2022"
+        },
+        {
+            url: "https://media.gettyimages.com/id/835503520/photo/soccer-uefa-champions-league-final-barcelona-v-manchester-united-stadio-olimpico.jpg?s=1024x1024&w=gi&k=20&c=B7e6S4TddynIpjxzBfm55QvenCcJ-1JHatE-qBT4Ycs=",
+            caption: "Iconic Celebration"
+        },
+        {
+            url: "https://media.gettyimages.com/id/2233760343/photo/argentina-v-venezuela-fifa-world-cup-2026-qualifier.jpg?s=1024x1024&w=gi&k=20&c=uTO8wxM8JPhvoV73kJgFxK_zjIFoZtpnCuL9nnAuWJM=",
+            caption: "Argentina National Team"
+        },
+        {
+            url: "https://media.gettyimages.com/id/1153330191/photo/topshot-fbl-copa-america-2019-bra-arg.jpg?s=1024x1024&w=gi&k=20&c=L2dECuAdq2TY2kZqQLXg5HDc-k3J-Zq4YvdVKiTWcEs=",
+            caption: "Messi Free Kick Master"
+        },
+        {
+            url: "https://media.gettyimages.com/id/82525445/photo/olympics-day-15-football.jpg?s=1024x1024&w=gi&k=20&c=jKIaDqowmP8MspewOM2y2lLKu1G9sZ5Ffj9aexjuZlE=",
+            caption: "Messi Olympic medal"
+        },
+        {
+            url: "https://media.gettyimages.com/id/1495719110/photo/paris-saint-germain-v-clermont-foot-ligue-1-uber-eats.jpg?s=1024x1024&w=gi&k=20&c=DK0u1eiITJMZDoddnjzERJYQAVt-TlPHm_QE7IhVRMo=",
+            caption: "PSG Years"
+        },
+        {
+            url: "https://media.gettyimages.com/id/2250406401/photo/inter-miami-cf-v-vancouver-whitecaps-fc-audi-2025-mls-cup-final.jpg?s=1024x1024&w=gi&k=20&c=SIwD_4_jSLnwI6mzlYzEza7vvGyh0376YI5SPJEoxhw=",
+            caption: "Inter Miami Era"
+        }
+    ];
+    
+    // Populate gallery
+    galleryData.forEach((item, index) => {
+        const galleryItem = document.createElement('div');
+        galleryItem.className = 'gallery-item';
+        galleryItem.innerHTML = `
+            <img src="${item.url}" 
+                 alt="${item.caption}" 
+                 loading="lazy"
+                 onerror="this.src='https://via.placeholder.com/320x220/2c5364/ffffff?text=Messi+Gallery+${index + 1}'">
+            <div class="gallery-caption">${item.caption}</div>
+        `;
+        galleryContainer.appendChild(galleryItem);
+    });
+    
+    // Add drag/swipe functionality
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    
+    galleryContainer.addEventListener('mousedown', (e) => {
+        isDown = true;
+        galleryContainer.style.cursor = 'grabbing';
+        startX = e.pageX - galleryContainer.offsetLeft;
+        scrollLeft = galleryContainer.scrollLeft;
+    });
+    
+    galleryContainer.addEventListener('mouseleave', () => {
+        isDown = false;
+        galleryContainer.style.cursor = 'grab';
+    });
+    
+    galleryContainer.addEventListener('mouseup', () => {
+        isDown = false;
+        galleryContainer.style.cursor = 'grab';
+    });
+    
+    galleryContainer.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - galleryContainer.offsetLeft;
+        const walk = (x - startX) * 2;
+        galleryContainer.scrollLeft = scrollLeft - walk;
+    });
+    
+    // Touch events for mobile
+    galleryContainer.addEventListener('touchstart', (e) => {
+        isDown = true;
+        startX = e.touches[0].pageX - galleryContainer.offsetLeft;
+        scrollLeft = galleryContainer.scrollLeft;
+    });
+    
+    galleryContainer.addEventListener('touchend', () => {
+        isDown = false;
+    });
+    
+    galleryContainer.addEventListener('touchmove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.touches[0].pageX - galleryContainer.offsetLeft;
+        const walk = (x - startX) * 2;
+        galleryContainer.scrollLeft = scrollLeft - walk;
+    });
+}
+
+// Gallery navigation
+function scrollGallery(direction) {
+    const gallery = document.getElementById('galleryContainer');
+    gallery.scrollLeft += direction * 340;
+}
+
+function revealNextPart() {
+    const parts = document.querySelectorAll('.content-part');
+    if (currentPartIndex < parts.length) {
+        // Add animation class
+        parts[currentPartIndex].classList.add('revealed');
+        
+        currentPartIndex++;
+        updateProgressBar();
+        
+        // Update indicator text on last part
+        const indicator = document.getElementById("scroll-indicator");
+        if (currentPartIndex >= parts.length) {
+            indicator.innerHTML = '<i class="fas fa-trophy"></i><small>Complete!</small>';
+        }
+    }
+}
+
+function revealPreviousPart() {
+    const parts = document.querySelectorAll('.content-part');
+    if (currentPartIndex > 1) {
+        currentPartIndex--;
+        parts[currentPartIndex].classList.remove('revealed');
+        updateProgressBar();
+    }
+}
+
+function updateProgressBar() {
+    if (!isContentShown) return;
+    
+    const progressBar = document.getElementById('progress-bar');
+    const progress = (currentPartIndex / totalParts) * 100;
+    progressBar.style.width = `${progress}%`;
+}
+
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function revealAllParts() {
+    const parts = document.querySelectorAll('.content-part');
+    parts.forEach(part => {
+        part.classList.add('revealed');
+    });
+    currentPartIndex = parts.length;
+    updateProgressBar();
+    
+    // Update indicator
+    const indicator = document.getElementById("scroll-indicator");
+    indicator.innerHTML = '<i class="fas fa-trophy"></i><small>All Revealed!</small>';
+}
+
+// Enhanced Keyboard Navigation
+document.addEventListener('keydown', function(event) {
+    if (!isContentShown) return;
+    
+    const parts = document.querySelectorAll('.content-part');
+    
+    switch(event.key) {
+        case 'ArrowDown':
+        case 'PageDown':
+            event.preventDefault();
+            if (currentPartIndex < parts.length) {
+                revealNextPart();
+            }
+            break;
+            
+        case 'ArrowUp':
+        case 'PageUp':
+            event.preventDefault();
+            if (currentPartIndex > 0) {
+                revealPreviousPart();
+            }
+            break;
+            
+        case 'Home':
+            event.preventDefault();
+            // Reset to first part
+            parts.forEach(part => part.classList.remove('revealed'));
+            currentPartIndex = 0;
+            revealNextPart();
+            scrollToTop();
+            break;
+            
+        case 'End':
+            event.preventDefault();
+            revealAllParts();
+            break;
+            
+        case ' ':
+            event.preventDefault(); // Prevent spacebar from scrolling page
+            if (currentPartIndex < parts.length) {
+                revealNextPart();
+            }
+            break;
+    }
+});
+
+// Click to reveal next part
+document.addEventListener('click', function(event) {
+    if (!isContentShown) return;
+    
+    // Don't trigger if clicking on specific elements
+    if (event.target.closest('#menu button') || 
+        event.target.closest('.cta-button') ||
+        event.target.closest('#scroll-indicator') ||
+        event.target.closest('.footer') ||
+        event.target.closest('.contact-item') ||
+        event.target.closest('.gallery-nav') ||
+        event.target.closest('.gallery-item')) {
+        return;
+    }
+    
+    // If clicking on revealed content, reveal next part
+    if (currentPartIndex < totalParts) {
+        revealNextPart();
+    }
+});
+
+// Scroll indicator click - scrolls down instead of revealing next part
+document.getElementById('scroll-indicator').addEventListener('click', function() {
+    if (!isContentShown) return;
+    
+    // Scroll down by viewport height
+    window.scrollBy({
+        top: window.innerHeight * 0.8,
+        behavior: 'smooth'
+    });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>
